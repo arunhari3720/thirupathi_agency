@@ -1080,33 +1080,193 @@ export default function Home() {
   const wrapRef = useRef(null)
   const navigate = useNavigate()
 
-  useEffect(() => {
-    document.title = 'Thirupathi Agencies | Madurai Food Products Distributor | 10+ Years'
+  // useEffect(() => {
+  //   document.title = 'Thirupathi Agencies | Madurai Food Products Distributor | 10+ Years'
 
-    const description =
-      'Thirupathi Agencies is a Madurai-based food products distributor with 10+ years of experience, supplying trusted brands including RKG Arusuvai Masala and Masbadam to retailers and businesses.'
-    let metaDescription = document.querySelector('meta[name="description"]')
-    if (!metaDescription) {
-      metaDescription = document.createElement('meta')
-      metaDescription.setAttribute('name', 'description')
-      document.head.appendChild(metaDescription)
+  //   const description =
+  //     'Thirupathi Agencies is a Madurai-based food products distributor with 10+ years of experience, supplying trusted brands including RKG Arusuvai Masala and Masbadam to retailers and businesses.'
+  //   let metaDescription = document.querySelector('meta[name="description"]')
+  //   if (!metaDescription) {
+  //     metaDescription = document.createElement('meta')
+  //     metaDescription.setAttribute('name', 'description')
+  //     document.head.appendChild(metaDescription)
+  //   }
+  //   metaDescription.setAttribute('content', description)
+
+  //   let canonical = document.querySelector('link[rel="canonical"]')
+
+  //   if (!canonical) {
+  //     canonical = document.createElement('link')
+  //     canonical.setAttribute('rel', 'canonical')
+  //     document.head.appendChild(canonical)
+  //   }
+
+  //   canonical.setAttribute(
+  //     'href',
+  //     'https://thirupathiagencies.store'
+  //   )
+  // }, [])
+useEffect(() => {
+  // SEO Title
+  document.title =
+    "FMCG Wholesaler in Madurai | MUGI, RKG Ghee, Masbadam & More - Thirupathi Agencies";
+
+  // SEO Meta Tags
+  const metaTags = [
+    {
+      name: "description",
+      content:
+        "Thirupathi Agencies is a trusted FMCG wholesaler and food products distributor in Madurai. Wholesale supplier and dealer of MUGI, RKG Ghee, Masbadam, Arusuvai Masala, Koyas and Arasi Herbal Products. Serving retailers and businesses across Madurai."
+    },
+    {
+      name: "keywords",
+      content: [
+        // MUGI Products
+        "MUGI wholesaler Madurai",
+        "MUGI wholesale Madurai",
+        "MUGI wholesale dealer Madurai",
+        "MUGI dealer Madurai",
+        "MUGI distributor Madurai",
+        "MUGI products supplier Madurai",
+
+        // RKG Ghee
+        "RKG wholesaler Madurai",
+        "RKG Ghee wholesaler Madurai",
+        "RKG Ghee wholesale Madurai",
+        "RKG Ghee wholesale dealer Madurai",
+        "RKG Ghee dealer Madurai",
+        "RKG Ghee distributor Madurai",
+        "RKG Ghee supplier Madurai",
+
+        // Masbadam
+        "Masbadam wholesaler Madurai",
+        "Masbadam wholesale Madurai",
+        "Masbadam wholesale dealer Madurai",
+        "Masbadam dealer Madurai",
+        "Masbadam distributor Madurai",
+        "Masbadam supplier Madurai",
+
+        // Arusuvai Masala
+        "Arusuvai Masala wholesaler Madurai",
+        "Arusuvai Masala wholesale Madurai",
+        "Arusuvai Masala wholesale dealer Madurai",
+        "Arusuvai Masala dealer Madurai",
+        "Arusuvai Masala distributor Madurai",
+        "Arusuvai Masala supplier Madurai",
+
+        // Koyas Products
+        "Koyas wholesaler Madurai",
+        "Koyas wholesale Madurai",
+        "Koyas wholesale dealer Madurai",
+        "Koyas dealer Madurai",
+        "Koyas distributor Madurai",
+        "Koyas products supplier Madurai",
+
+        // Arasi Herbal Products
+        "Arasi Herbal Products wholesaler Madurai",
+        "Arasi Herbal Products wholesale Madurai",
+        "Arasi Herbal Products wholesale dealer Madurai",
+        "Arasi Herbal Products dealer Madurai",
+        "Arasi Herbal Products distributor Madurai",
+        "Arasi Herbal Products supplier Madurai",
+
+        // General FMCG & Wholesale Keywords
+        "FMCG wholesaler Madurai",
+        "FMCG wholesale Madurai",
+        "FMCG wholesale dealer Madurai",
+        "FMCG distributor Madurai",
+        "FMCG products supplier Madurai",
+        "Food products wholesaler Madurai",
+        "Food products wholesale Madurai",
+        "Food products dealer Madurai",
+        "Food products distributor Madurai",
+        "Food products supplier Madurai",
+        "Bulk food products supplier Madurai",
+        "Grocery wholesaler Madurai",
+        "Grocery wholesale supplier Madurai",
+        "Retail grocery supplier Madurai",
+        "Wholesale food items Madurai",
+        "Wholesale grocery products Madurai",
+
+        // Business Keywords
+        "Thirupathi Agencies Madurai",
+        "Thirupathi Agencies wholesaler",
+        "Thirupathi Agencies food products distributor",
+        "Food products distribution in Madurai",
+        "FMCG distribution in Madurai"
+      ].join(", ")
+    },
+    {
+      name: "robots",
+      content: "index, follow"
     }
-    metaDescription.setAttribute('content', description)
+  ];
 
-    let canonical = document.querySelector('link[rel="canonical"]')
+  metaTags.forEach(({ name, content }) => {
+    let tag = document.querySelector(`meta[name="${name}"]`);
 
-    if (!canonical) {
-      canonical = document.createElement('link')
-      canonical.setAttribute('rel', 'canonical')
-      document.head.appendChild(canonical)
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute("name", name);
+      document.head.appendChild(tag);
     }
 
-    canonical.setAttribute(
-      'href',
-      'https://thirupathiagencies.store'
-    )
-  }, [])
+    tag.setAttribute("content", content);
+  });
 
+  // Canonical URL
+  let canonical = document.querySelector(
+    'link[rel="canonical"]'
+  );
+
+  if (!canonical) {
+    canonical = document.createElement("link");
+    canonical.setAttribute("rel", "canonical");
+    document.head.appendChild(canonical);
+  }
+
+  canonical.href = "https://thirupathiagencies.store/home";
+
+  // Open Graph Meta Tags
+  const ogTags = [
+    {
+      property: "og:title",
+      content:
+        "Thirupathi Agencies | FMCG Wholesaler in Madurai"
+    },
+    {
+      property: "og:description",
+      content:
+        "Wholesale supplier of MUGI, RKG Ghee, Masbadam, Arusuvai Masala, Koyas and Arasi Herbal Products in Madurai."
+    },
+    {
+      property: "og:url",
+      content: "https://thirupathiagencies.store/home"
+    },
+    {
+      property: "og:type",
+      content: "website"
+    },
+    {
+      property: "og:site_name",
+      content: "Thirupathi Agencies"
+    }
+  ];
+
+  ogTags.forEach(({ property, content }) => {
+    let tag = document.querySelector(
+      `meta[property="${property}"]`
+    );
+
+    if (!tag) {
+      tag = document.createElement("meta");
+      tag.setAttribute("property", property);
+      document.head.appendChild(tag);
+    }
+
+    tag.setAttribute("content", content);
+  });
+}, []);
   /* Background-la ella images-um preload (marquee-ku vara munnadiye cache aagidum) */
   useEffect(() => {
     // orbit images first, apuram marquee images

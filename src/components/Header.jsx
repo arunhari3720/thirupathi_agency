@@ -366,6 +366,7 @@ const nav = [
   ['About Us', '/about'],
   ['Why Choose Us', '/why-choose-us'],
   ['Contact', '/contact'],
+  ['Products','/products']
 ]
 
 const LOGO_URL =

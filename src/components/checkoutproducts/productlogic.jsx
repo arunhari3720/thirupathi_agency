@@ -69,7 +69,23 @@ const addressFields = (address = {}) => ({
   state: address.state || "Tamil Nadu",
   pincode: address.pincode || "",
 });
+// ---------------------------------------------------------------
+// OFFER PRODUCTS
+// ---------------------------------------------------------------
 
+export const isValidOffer = (product) =>
+  product?.isOffer === true &&
+  Number(product?.offerPrice) > 0 &&
+  Number(product?.offerPrice) < Number(product?.price);
+
+export const getOfferProducts = (products = []) =>
+  products.filter(isValidOffer);
+
+export const getDiscountPercentage = (price, offerPrice) => {
+  if (!price || !offerPrice || offerPrice >= price) return 0;
+
+  return Math.round(((price - offerPrice) / price) * 100);
+};
 export function useGuestCheckout({ user, cart, onOrderCreated }) {
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState("details");

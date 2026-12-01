@@ -21,41 +21,144 @@ const reasons = [
   'Long-term relationships',
 ]
 export default function WhyChoose() {
-  useEffect(() => {
-    const canonicalUrl = "https://thirupathiagencies.store/why-choose-us";
+  // useEffect(() => {
+  //   const canonicalUrl = "https://thirupathiagencies.store/why-choose-us";
 
-    document.title =
-      "Why Choose Thirupathi Agencies | 10+ Years in Food Products & Distribution – Jaihindpuram, Madurai";
+  //   document.title =
+  //     "Why Choose Thirupathi Agencies | 10+ Years in Food Products & Distribution – Jaihindpuram, Madurai";
 
-    const description =
-      "Choose Thirupathi Agencies in Jaihindpuram, Madurai for food products and everyday essentials. Explore our complete product range, including RKG Arusuvai Masala and Masbadam, backed by 10+ years of distribution experience.";
+  //   const description =
+  //     "Choose Thirupathi Agencies in Jaihindpuram, Madurai for food products and everyday essentials. Explore our complete product range, including RKG Arusuvai Masala and Masbadam, backed by 10+ years of distribution experience.";
 
-    let metaDescription = document.querySelector(
-      'meta[name="description"]'
+  //   let metaDescription = document.querySelector(
+  //     'meta[name="description"]'
+  //   );
+
+  //   if (!metaDescription) {
+  //     metaDescription = document.createElement("meta");
+  //     metaDescription.setAttribute("name", "description");
+  //     document.head.appendChild(metaDescription);
+  //   }
+
+  //   metaDescription.setAttribute("content", description);
+
+  //   let canonical = document.querySelector('link[rel="canonical"]');
+
+  //   if (!canonical) {
+  //     canonical = document.createElement("link");
+  //     canonical.setAttribute("rel", "canonical");
+  //     document.head.appendChild(canonical);
+  //   }
+
+  //   canonical.setAttribute("href", canonicalUrl);
+
+  //   return () => {
+  //     canonical.setAttribute("href", "https://thirupathiagencies.store/");
+  //   };
+  // }, []);
+
+useEffect(() => {
+  const canonicalUrl =
+    "https://thirupathiagencies.store/why-choose-us";
+
+  // SEO Title
+  document.title =
+    "Why Choose Thirupathi Agencies | Trusted FMCG Supplier in Madurai";
+
+  // Meta Description
+  const metaTags = {
+    description:
+      "Discover why retailers and businesses choose Thirupathi Agencies in Jaihindpuram, Madurai. Benefit from 10+ years of distribution experience, trusted food brands, quality products and reliable wholesale supply.",
+
+    keywords: [
+      // Trust & Business Strength
+      "Trusted FMCG Supplier Madurai",
+      "Reliable FMCG Distributor Madurai",
+      "Best Food Products Supplier Madurai",
+      "Trusted Wholesale Dealer Madurai",
+      "Reliable Wholesale Supplier Madurai",
+      "Experienced Food Distributor Madurai",
+      "FMCG Distribution Company Madurai",
+
+      // Retailer & Customer Support
+      "Retailer Supply Partner Madurai",
+      "Retail Shop Wholesale Supplier Madurai",
+      "Grocery Retailer Supplier Madurai",
+      "Wholesale Supply for Retail Shops Madurai",
+      "Business Wholesale Supplier Madurai",
+      "Food Products Supply for Retailers Madurai",
+
+      // Location-Based Keywords
+      "FMCG Supplier Jaihindpuram",
+      "Food Products Wholesaler Jaihindpuram",
+      "Wholesale Dealer Jaihindpuram Madurai",
+      "Grocery Supplier Jaihindpuram Madurai",
+      "FMCG Distributor Jaihindpuram Madurai",
+      "Food Products Supplier Near Jaihindpuram",
+
+      // Product Range
+      "MUGI Products Wholesale Supplier Madurai",
+      "RKG Ghee Wholesale Supplier Madurai",
+      "Masbadam Wholesale Supplier Madurai",
+      "Arusuvai Masala Wholesale Supplier Madurai",
+      "Koyas Products Wholesale Supplier Madurai",
+      "Arasi Herbal Products Supplier Madurai",
+
+      // Company Keywords
+      "Why Choose Thirupathi Agencies",
+      "Thirupathi Agencies Madurai",
+      "Thirupathi Agencies Jaihindpuram",
+      "Thirupathi Agencies Wholesale Supplier"
+    ].join(", "),
+
+    robots: "index, follow",
+
+    "og:title":
+      "Why Choose Thirupathi Agencies | Trusted Wholesale Supplier in Madurai",
+
+    "og:description":
+      "Explore the reasons retailers choose Thirupathi Agencies: 10+ years of distribution experience, trusted product brands and reliable wholesale supply in Madurai.",
+
+    "og:type": "website",
+    "og:url": canonicalUrl,
+    "og:site_name": "THIRUPATHI AGENCIES"
+  };
+
+  // Add or Update Meta Tags
+  Object.entries(metaTags).forEach(([name, content]) => {
+    let tag = document.querySelector(
+      `meta[name="${name}"], meta[property="${name}"]`
     );
 
-    if (!metaDescription) {
-      metaDescription = document.createElement("meta");
-      metaDescription.setAttribute("name", "description");
-      document.head.appendChild(metaDescription);
+    if (!tag) {
+      tag = document.createElement("meta");
+
+      if (name.startsWith("og:")) {
+        tag.setAttribute("property", name);
+      } else {
+        tag.setAttribute("name", name);
+      }
+
+      document.head.appendChild(tag);
     }
 
-    metaDescription.setAttribute("content", description);
+    tag.setAttribute("content", content);
+  });
 
-    let canonical = document.querySelector('link[rel="canonical"]');
+  // Canonical URL
+  let canonical = document.querySelector(
+    'link[rel="canonical"]'
+  );
 
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
-      document.head.appendChild(canonical);
-    }
+  if (!canonical) {
+    canonical = document.createElement("link");
+    canonical.setAttribute("rel", "canonical");
+    document.head.appendChild(canonical);
+  }
 
-    canonical.setAttribute("href", canonicalUrl);
+  canonical.setAttribute("href", canonicalUrl);
 
-    return () => {
-      canonical.setAttribute("href", "https://thirupathiagencies.store/");
-    };
-  }, []);
+}, []);
 
   return (
     <>

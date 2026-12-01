@@ -403,20 +403,120 @@ function Reviews() {
    ========================================================= */
 
 export default function About() {
-  useEffect(() => {
-    const canonicalUrl = "https://thirupathiagencies.store/about";
+  // useEffect(() => {
+  //   const canonicalUrl = "https://thirupathiagencies.store/about";
 
-    let canonicalTag = document.querySelector('link[rel="canonical"]');
+  //   let canonicalTag = document.querySelector('link[rel="canonical"]');
 
-    if (!canonicalTag) {
-      canonicalTag = document.createElement("link");
-      canonicalTag.setAttribute("rel", "canonical");
-      document.head.appendChild(canonicalTag);
+  //   if (!canonicalTag) {
+  //     canonicalTag = document.createElement("link");
+  //     canonicalTag.setAttribute("rel", "canonical");
+  //     document.head.appendChild(canonicalTag);
+  //   }
+
+  //   canonicalTag.setAttribute("href", canonicalUrl);
+  //   document.title = "About Thirupathi Agencies | 10+ Years in Food Products & Distribution Across Madurai";
+  // }, []);
+
+
+useEffect(() => {
+  const canonicalUrl = "https://thirupathiagencies.store/about";
+
+  // Canonical URL
+  let canonicalTag = document.querySelector(
+    'link[rel="canonical"]'
+  );
+
+  if (!canonicalTag) {
+    canonicalTag = document.createElement("link");
+    canonicalTag.rel = "canonical";
+    document.head.appendChild(canonicalTag);
+  }
+
+  canonicalTag.href = canonicalUrl;
+
+  // SEO Title
+  document.title =
+    "About Thirupathi Agencies | FMCG Distributor & Wholesale Supplier in Madurai";
+
+  // About Page SEO Metadata
+  const metaTags = {
+    description:
+      "Learn about Thirupathi Agencies, a Madurai-based FMCG distribution and wholesale business supplying quality food products and everyday essentials to retailers and businesses across Madurai.",
+
+    keywords: [
+      // Madurai Business Keywords
+      "FMCG Distributor in Madurai",
+      "FMCG Wholesaler in Madurai",
+      "FMCG Wholesale Supplier Madurai",
+      "Food Products Distributor Madurai",
+      "Food Products Wholesaler Madurai",
+      "Food Products Wholesale Supplier Madurai",
+      "Wholesale Grocery Supplier Madurai",
+      "Grocery Distributor Madurai",
+      "Grocery Wholesale Dealer Madurai",
+      "Bulk Food Products Supplier Madurai",
+
+      // Local Distribution Keywords
+      "Retailer Supply Madurai",
+      "Retail Shop Supplier Madurai",
+      "Wholesale Business in Madurai",
+      "Food Distribution Company Madurai",
+      "FMCG Supply Company Madurai",
+      "Retail Grocery Distribution Madurai",
+      "Food and Grocery Wholesale Madurai",
+      "Trusted FMCG Supplier Madurai",
+
+      // Company & Brand Keywords
+      "About Thirupathi Agencies",
+      "Thirupathi Agencies Madurai",
+      "Thirupathi Agencies Wholesale",
+      "Thirupathi Agencies Food Products Distributor",
+      "Thirupathi Agencies FMCG Supplier",
+
+      // Product & Brand Association
+      "MUGI Products Supplier Madurai",
+      "RKG Ghee Supplier Madurai",
+      "Masbadam Supplier Madurai",
+      "Arusuvai Masala Supplier Madurai",
+      "Koyas Products Supplier Madurai",
+      "Arasi Herbal Products Supplier Madurai"
+    ].join(", "),
+
+    robots: "index, follow",
+
+    "og:title":
+      "About Thirupathi Agencies | FMCG Distribution in Madurai",
+
+    "og:description":
+      "Discover Thirupathi Agencies, a Madurai-based wholesale and FMCG distribution business serving retailers and businesses with trusted food products and everyday essentials.",
+
+    "og:type": "website",
+    "og:url": canonicalUrl,
+    "og:site_name": "THIRUPATHI AGENCIES"
+  };
+
+  Object.entries(metaTags).forEach(([name, content]) => {
+    let tag = document.querySelector(
+      `meta[name="${name}"], meta[property="${name}"]`
+    );
+
+    if (!tag) {
+      tag = document.createElement("meta");
+
+      if (name.startsWith("og:")) {
+        tag.setAttribute("property", name);
+      } else {
+        tag.setAttribute("name", name);
+      }
+
+      document.head.appendChild(tag);
     }
 
-    canonicalTag.setAttribute("href", canonicalUrl);
-    document.title = "About Thirupathi Agencies | 10+ Years in Food Products & Distribution Across Madurai";
-  }, []);
+    tag.setAttribute("content", content);
+  });
+}, []);
+
 
   const stories = [
     {

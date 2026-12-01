@@ -1998,82 +1998,249 @@ const featuredProducts = [6, 10, 18, 1, 51,]
   .map((index) => products[index])
   .filter(Boolean);
 export default function Contact() {
-  useEffect(() => {
-    const canonicalUrl = "https://thirupathiagencies.store/contact";
-    const pageTitle =
-      "Contact Thirupathi Agencies in Jaihindpuram, Madurai for food products, RKG Arusuvai Masala, Masbadam, retail supply, bulk orders and distribution enquiries. Call +91 9790448985 or email thirupathiagencies00@gmail.com.";
-    const pageDescription =
-      "Contact Thirupathi Agencies in Jaihindpuram, Madurai for food products, RKG Arusuvai Masala, Masbadam, retail supply, bulk orders and distribution enquiries. Call +91 9790448985 or email thirupathiagencies00@gmail.com.";
-    const productKeywords = products
-      .flatMap((product) => [product?.brand, product?.name])
-      .filter(Boolean);
-    const keywords = [
-      "Thirupathi Agencies",
-      "Jaihindpuram",
-      "Madurai",
-      "food products distributor in Jaihindpuram",
-      "food products distributor in Madurai",
-      "RKG Arusuvai Masala",
-      "Masbadam",
-      ...productKeywords,
-    ].join(", ");
+  // useEffect(() => {
+  //   const canonicalUrl = "https://thirupathiagencies.store/contact";
+  //   const pageTitle =
+  //     "Contact Thirupathi Agencies in Jaihindpuram, Madurai for food products, RKG Arusuvai Masala, Masbadam, retail supply, bulk orders and distribution enquiries. Call +91 9790448985 or email thirupathiagencies00@gmail.com.";
+  //   const pageDescription =
+  //     "Contact Thirupathi Agencies in Jaihindpuram, Madurai for food products, RKG Arusuvai Masala, Masbadam, retail supply, bulk orders and distribution enquiries. Call +91 9790448985 or email thirupathiagencies00@gmail.com.";
+  //   const productKeywords = products
+  //     .flatMap((product) => [product?.brand, product?.name])
+  //     .filter(Boolean);
+  //   const keywords = [
+  //     "Thirupathi Agencies",
+  //     "Jaihindpuram",
+  //     "Madurai",
+  //     "food products distributor in Jaihindpuram",
+  //     "food products distributor in Madurai",
+  //     "RKG Arusuvai Masala",
+  //     "Masbadam",
+  //     ...productKeywords,
+  //   ].join(", ");
 
-    const setMeta = (selector, attribute, value) => {
-      let element = document.querySelector(selector);
-      if (!element) {
-        element = document.createElement("meta");
-        element.setAttribute(
-          selector.includes("property=") ? "property" : "name",
-          selector.match(/["']([^"']+)["']/)?.[1] || ""
-        );
-        document.head.appendChild(element);
-      }
-      element.setAttribute(attribute, value);
-    };
+  //   const setMeta = (selector, attribute, value) => {
+  //     let element = document.querySelector(selector);
+  //     if (!element) {
+  //       element = document.createElement("meta");
+  //       element.setAttribute(
+  //         selector.includes("property=") ? "property" : "name",
+  //         selector.match(/["']([^"']+)["']/)?.[1] || ""
+  //       );
+  //       document.head.appendChild(element);
+  //     }
+  //     element.setAttribute(attribute, value);
+  //   };
 
-    document.title = pageTitle;
-    setMeta('meta[name="description"]', "content", pageDescription);
-    setMeta('meta[name="keywords"]', "content", keywords);
-    setMeta('meta[name="author"]', "content", "Thirupathi Agencies");
-    setMeta('meta[property="og:title"]', "content", pageTitle);
-    setMeta('meta[property="og:description"]', "content", pageDescription);
-    setMeta('meta[property="og:url"]', "content", canonicalUrl);
-    setMeta('meta[property="og:type"]', "content", "website");
+  //   document.title = pageTitle;
+  //   setMeta('meta[name="description"]', "content", pageDescription);
+  //   setMeta('meta[name="keywords"]', "content", keywords);
+  //   setMeta('meta[name="author"]', "content", "Thirupathi Agencies");
+  //   setMeta('meta[property="og:title"]', "content", pageTitle);
+  //   setMeta('meta[property="og:description"]', "content", pageDescription);
+  //   setMeta('meta[property="og:url"]', "content", canonicalUrl);
+  //   setMeta('meta[property="og:type"]', "content", "website");
 
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
-      document.head.appendChild(canonical);
+  //   let canonical = document.querySelector('link[rel="canonical"]');
+  //   if (!canonical) {
+  //     canonical = document.createElement("link");
+  //     canonical.setAttribute("rel", "canonical");
+  //     document.head.appendChild(canonical);
+  //   }
+  //   canonical.setAttribute("href", canonicalUrl);
+
+  //   const structuredData = {
+  //     "@context": "https://schema.org",
+  //     "@type": "LocalBusiness",
+  //     name: "Thirupathi Agencies",
+  //     url: "https://thirupathiagencies.store/",
+  //     telephone: "+919790448985",
+  //     email: "thirupathiagencies00@gmail.com",
+  //     areaServed: [
+  //       { "@type": "Place", name: "Jaihindpuram, Madurai" },
+  //       { "@type": "City", name: "Madurai" },
+  //     ],
+  //     description: pageDescription,
+  //     knowsAbout: [...new Set(productKeywords)],
+  //   };
+
+  //   let schemaScript = document.querySelector(
+  //     'script[type="application/ld+json"][data-page="contact"]'
+  //   );
+  //   if (!schemaScript) {
+  //     schemaScript = document.createElement("script");
+  //     schemaScript.type = "application/ld+json";
+  //     schemaScript.dataset.page = "contact";
+  //     document.head.appendChild(schemaScript);
+  //   }
+  //   schemaScript.textContent = JSON.stringify(structuredData);
+  // }, []);
+
+useEffect(() => {
+  const canonicalUrl =
+    "https://thirupathiagencies.store/contact";
+
+  // SEO Title
+  const pageTitle =
+    "Contact Thirupathi Agencies | FMCG Wholesale Enquiries in Madurai";
+
+  // SEO Description
+  const pageDescription =
+    "Contact Thirupathi Agencies in Jaihindpuram, Madurai for FMCG products, wholesale supply, retailer enquiries and bulk orders. Call +91 9790448985 or email thirupathiagencies00@gmail.com.";
+
+  // Dynamic Product Keywords
+  const productKeywords = products
+    .flatMap((product) => [
+      product?.brand,
+      product?.name
+    ])
+    .filter(Boolean);
+
+  // Contact & Local SEO Keywords
+  const keywords = [
+    // Contact Keywords
+    "Contact Thirupathi Agencies",
+    "Thirupathi Agencies Contact Number",
+    "Thirupathi Agencies Madurai Contact",
+    "FMCG Wholesale Enquiry Madurai",
+    "Food Products Wholesale Enquiry Madurai",
+    "Wholesale Supplier Contact Madurai",
+    "FMCG Distributor Contact Madurai",
+
+    // Retailer & Bulk Order Keywords
+    "Retailer Enquiry Madurai",
+    "Wholesale Order Madurai",
+    "Bulk Food Products Order Madurai",
+    "Bulk Grocery Supplier Madurai",
+    "Retail Shop Supply Enquiry Madurai",
+    "Food Products Distributor Contact Madurai",
+
+    // Location-Based Keywords
+    "FMCG Supplier Jaihindpuram",
+    "Wholesale Dealer Jaihindpuram",
+    "Food Products Supplier Jaihindpuram",
+    "Grocery Wholesale Madurai",
+    "FMCG Distributor Madurai",
+    "Food Products Wholesale Madurai",
+
+    // Product Brand Keywords
+    "MUGI Products Supplier Madurai",
+    "RKG Ghee Supplier Madurai",
+    "Masbadam Supplier Madurai",
+    "Arusuvai Masala Supplier Madurai",
+    "Koyas Products Supplier Madurai",
+    "Arasi Herbal Products Supplier Madurai",
+
+    // Business Keywords
+    "Thirupathi Agencies",
+    "Thirupathi Agencies Madurai",
+    "Thirupathi Agencies Jaihindpuram",
+
+    ...productKeywords
+  ];
+
+  // Reusable Meta Tag Function
+  const setMeta = (attribute, key, content) => {
+    let element = document.querySelector(
+      `meta[${attribute}="${key}"]`
+    );
+
+    if (!element) {
+      element = document.createElement("meta");
+      element.setAttribute(attribute, key);
+      document.head.appendChild(element);
     }
-    canonical.setAttribute("href", canonicalUrl);
 
-    const structuredData = {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      name: "Thirupathi Agencies",
-      url: "https://thirupathiagencies.store/",
+    element.setAttribute("content", content);
+  };
+
+  // Page Title
+  document.title = pageTitle;
+
+  // Standard Meta Tags
+  setMeta("name", "description", pageDescription);
+  setMeta("name", "keywords", [...new Set(keywords)].join(", "));
+  setMeta("name", "author", "Thirupathi Agencies");
+  setMeta("name", "robots", "index, follow");
+
+  // Open Graph
+  setMeta("property", "og:title", pageTitle);
+  setMeta("property", "og:description", pageDescription);
+  setMeta("property", "og:url", canonicalUrl);
+  setMeta("property", "og:type", "website");
+  setMeta("property", "og:site_name", "THIRUPATHI AGENCIES");
+
+  // Canonical URL
+  let canonical = document.querySelector(
+    'link[rel="canonical"]'
+  );
+
+  if (!canonical) {
+    canonical = document.createElement("link");
+    canonical.setAttribute("rel", "canonical");
+    document.head.appendChild(canonical);
+  }
+
+  canonical.setAttribute("href", canonicalUrl);
+
+  // Local Business Structured Data
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: "Thirupathi Agencies",
+    url: "https://thirupathiagencies.store/",
+    telephone: "+919790448985",
+    email: "thirupathiagencies00@gmail.com",
+    description: pageDescription,
+
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Madurai",
+      addressRegion: "Tamil Nadu",
+      addressCountry: "IN"
+    },
+
+    areaServed: [
+      {
+        "@type": "Place",
+        name: "Jaihindpuram, Madurai"
+      },
+      {
+        "@type": "City",
+        name: "Madurai"
+      }
+    ],
+
+    knowsAbout: [
+      "FMCG Products Distribution",
+      "Food Products Wholesale",
+      "Grocery Wholesale Supply",
+      "Retailer Supply",
+      ...new Set(productKeywords)
+    ],
+
+    contactPoint: {
+      "@type": "ContactPoint",
       telephone: "+919790448985",
       email: "thirupathiagencies00@gmail.com",
-      areaServed: [
-        { "@type": "Place", name: "Jaihindpuram, Madurai" },
-        { "@type": "City", name: "Madurai" },
-      ],
-      description: pageDescription,
-      knowsAbout: [...new Set(productKeywords)],
-    };
-
-    let schemaScript = document.querySelector(
-      'script[type="application/ld+json"][data-page="contact"]'
-    );
-    if (!schemaScript) {
-      schemaScript = document.createElement("script");
-      schemaScript.type = "application/ld+json";
-      schemaScript.dataset.page = "contact";
-      document.head.appendChild(schemaScript);
+      contactType: "Wholesale and Business Enquiries",
+      areaServed: "Madurai"
     }
-    schemaScript.textContent = JSON.stringify(structuredData);
-  }, []);
+  };
+
+  let schemaScript = document.querySelector(
+    'script[type="application/ld+json"][data-page="contact"]'
+  );
+
+  if (!schemaScript) {
+    schemaScript = document.createElement("script");
+    schemaScript.type = "application/ld+json";
+    schemaScript.dataset.page = "contact";
+    document.head.appendChild(schemaScript);
+  }
+
+  schemaScript.textContent = JSON.stringify(structuredData);
+
+}, [products]);
 
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
